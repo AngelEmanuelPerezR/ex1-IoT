@@ -1,0 +1,59 @@
+/* Estilos ligeros para dar un look pulido */
+.badge-status { font-size: .85rem; }
+.cursor-pointer { cursor: pointer; }
+.cursor-help { cursor: help; }
+
+.table code { color: inherit; }
+
+/* Espaciados sutiles */
+.card { border-radius: 1rem; }
+.btn, .form-control, .form-select { border-radius: .75rem; }
+
+/* Badge con pulso para eventos recientes */
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  70% { transform: translate(-50%, -50%) scale(1.6); opacity: .35; }
+  100% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
+}
+.pulse-badge::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgba(220,53,69,.6); /* rojo Bootstrap */
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 1.4s ease-out infinite;
+}
+
+/* Indicador WiFi */
+.wifi-status {
+  width: 96px;
+  height: 96px;
+  display: inline-block;
+}
+
+/* Colores */
+.wifi-on .arc, .wifi-on .dot {
+  stroke: #0d6efd; /* azul */
+  fill: #0d6efd;
+}
+.wifi-off .arc, .wifi-off .dot, .wifi-off .slash, .wifi-off .circle {
+  stroke: #dc3545; /* rojo */
+  fill: none;
+}
+
+/* Animación: ondas “encendiéndose” */
+@keyframes wave {
+  0%   { opacity: 0.15; transform: scale(0.85); }
+  40%  { opacity: 1;    transform: scale(1); }
+  100% { opacity: 0.3;  transform: scale(1.02); }
+}
+.wifi-on .arc {
+  transform-origin: 48px 48px; /* centro del viewBox 96x96 */
+  animation: wave 1.6s ease-in-out infinite;
+}
+.wifi-on .arc.arc-2 { animation-delay: 0.15s; }
+.wifi-on .arc.arc-3 { animation-delay: 0.3s; }
